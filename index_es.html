@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancho's Tacos - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="Pancho's Tacos Logo" onerror="this.style.display='none'; document.getElementById('nav-logo-text').style.display='block';">
+                    <span id="nav-logo-text" style="display:none;" class="logo-fallback">PANCHO'S TACOS</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index_es.html" class="nav-item active">Inicio</a>
+                <a href="menu.html" class="nav-item">Menú</a>
+                <a href="index_en.html" class="lang-btn"><i class="fa-solid fa-globe"></i> Idioma / Lang</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section">
+        <div class="hero-container">
+            <div class="main-logo-wrapper">
+                <img src="logo.png" alt="Pancho's Tacos Grande" class="main-logo">
+            </div>
+            <h1 class="hero-title">BIENVENIDO A PANCHO'S TACOS</h1>
+            
+            <div class="hero-buttons">
+                <a href="tel:9285501663" class="btn btn-phone">
+                    <i class="fa-solid fa-phone-volume"></i> ORDENAR POR TELÉFONO
+                </a>
+                <a href="menu.html" class="btn btn-menu-link">
+                    <i class="fa-solid fa-utensils"></i> MENÚ 
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="carousel-section">
+        <div class="carousel-container" id="promo-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('asada.jpg');">
+                    <div class="slide-caption">
+                        <h3>Tacos de Asada</h3>
+                        <p>Al carbón con el sabor original de la frontera.</p>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('promo2.jpg');">
+                    <div class="slide-caption">
+                        <h3>Promoción del Día</h3>
+                        <p>¡Pregunta por nuestros paquetes familiares!</p>
+                    </div>
+                </div>
+                <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('salsa.jpg');">
+                    <div class="slide-caption">
+                        <h3>Salsas Artesanales</h3>
+                        <p>Desde la que no pica hasta la más brava.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-arrow prev" onclick="moveSlide('promo-carousel', -1)">❮</button>
+            <button class="carousel-arrow next" onclick="moveSlide('promo-carousel', 1)">❯</button>
+            <div class="carousel-indicators">
+                <span class="dot active" onclick="setSlide('promo-carousel', 0)"></span>
+                <span class="dot" onclick="setSlide('promo-carousel', 1)"></span>
+                <span class="dot" onclick="setSlide('promo-carousel', 2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="section-container">
+            <h2 class="section-title">PLATILLOS DESTACADOS</h2>
+            <p class="section-subtitle">Toca cualquier platillo para ver qué incluye</p>
+            
+            <div class="featured-grid">
+                <div class="dish-card" onclick="toggleDish(this)">
+                    <div class="dish-image-wrapper">
+                        <img src="dogs.jpg" alt="Hot Dogs">
+                        <div class="tap-overlay"><i class="fa-solid fa-circle-info"></i></div>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Hot Dogs</h3>
+                        <div class="dish-dropdown">
+                            <p>Salchicha a la parrilla servida con cebolla asada, pimiento verde, y un toque de mayonesa, mostaza y catsup. Un sabor tradicional irresistible.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" onclick="toggleDish(this)">
+                    <div class="dish-image-wrapper">
+                        <img src="quesadilla.jpg" alt="Quesadilla">
+                        <div class="tap-overlay"><i class="fa-solid fa-circle-info"></i></div>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Quesadillas de Asada o al Pastor</h3>
+                        <div class="dish-dropdown">
+                            <p>Una deliciosa quesadilla de tortilla de maíz o harina rellenas de carne de res asada o al pastor y queso fundido.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dish-card" onclick="toggleDish(this)">
+                    <div class="dish-image-wrapper">
+                        <img src="asada.jpg" alt="Carne Asada">
+                        <div class="tap-overlay"><i class="fa-solid fa-circle-info"></i></div>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Carne Asada</h3>
+                        <div class="dish-dropdown">
+                            <p>Platillo de finos cortes de carne asada al carbón, servido con cebollitas cambray, chile toreado, guacamole original, frijoles charros y tortillas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ambiance-section">
+        <div class="section-container">
+            <h2 class="section-title">TU LUGAR FAVORITO</h2>
+        </div>
+        <div class="carousel-container" id="ambiance-carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('local1.jpg');"></div>
+                <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('local2.jpg');"></div>
+                <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('local3.jpg');"></div>
+            </div>
+            <button class="carousel-arrow prev" onclick="moveSlide('ambiance-carousel', -1)">❮</button>
+            <button class="carousel-arrow next" onclick="moveSlide('ambiance-carousel', 1)">❯</button>
+            <div class="carousel-indicators">
+                <span class="dot active" onclick="setSlide('ambiance-carousel', 0)"></span>
+                <span class="dot" onclick="setSlide('ambiance-carousel', 1)"></span>
+                <span class="dot" onclick="setSlide('ambiance-carousel', 2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-grid-container">
+            <div class="contact-info-block">
+                <div class="info-group">
+                    <h3>HORARIO:</h3>
+                    <p class="highlight-text">DIAS Y HORAS AQUI</p>
+                </div>
+                <div class="info-group">
+                    <p class="phone-link-wrapper">
+                        <i class="fa-solid fa-phone contact-icon"></i>
+                        <a href="tel:9285501663" class="contact-text-link">(928) 550-1663</a>
+                    </p>
+                </div>
+                <div class="info-group">
+                    <p class="gps-link-wrapper">
+                        <i class="fa-solid fa-location-dot contact-icon"></i>
+                        <a href="https://maps.google.com" target="_blank" class="contact-text-link">1744 S. Pacific Ave., Yuma, AZ.</a>
+                    </p>
+                </div>
+            </div>
+            <div class="contact-map-block">
+                <a href="https://maps.google.com" target="_blank" class="map-anchor-overlay">
+                    <span><i class="fa-solid fa-map-location-dot"></i> Abrir Mapa Completo</span>
+                </a>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d839.4084750485105!2d-114.5996719!3d32.6957795!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d6f53941f78e73%3A0x8e12184e5e68b025!2sPancho&#39;s%20Tacos!5e0!3m2!1sen!2smx!4v1782663535862!5m2!1sen!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-left">
+                <p class="footer-address">1744 S. Pacific Ave., Yuma, AZ.</p>
+            </div>
+            <div class="footer-center">
+                <div class="social-icons">
+                    <a href="https://facebook.com/profile.php?id=100054622156736" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://instagram.com/panchostacoscc" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="tel:9285501663"><i class="fa-solid fa-phone"></i></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="index_es.html">Inicio</a>
+                    <a href="menu.html">Menú</a>
+                    <a href="index.html" class="footer-lang-link">Cambiar Idioma</a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <p class="copyright">© 2026 Pancho's Tacos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
